@@ -230,6 +230,48 @@ footer{text-align:center;padding:30px 0;font:500 11px var(--disp);letter-spacing
   .dsrow .res{grid-column:1/3}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== kết nối điều khiển ===== */
+.linkbtn{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:70;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(12,6,36,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(214,206,255,.2),0 14px 36px -10px rgba(0,0,0,.7),0 0 26px -8px rgba(127,216,255,.6);transition:transform .2s,box-shadow .3s}
+.linkbtn:hover{transform:translateY(-2px)}
+.linkbtn[data-s=connected]{box-shadow:inset 0 0 0 1.5px var(--mi),0 0 26px -6px var(--mi)}
+.linkbtn[data-s=waiting]{box-shadow:inset 0 0 0 1.5px var(--am),0 0 24px -8px var(--am)}
+.linkbtn .badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font:700 11px var(--disp);color:#fff;background:var(--pk);box-shadow:0 0 0 2px rgba(12,6,36,.9)}
+.linkpanel{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:71;width:min(340px,calc(100vw - 32px));max-height:min(74vh,560px);overflow-y:auto;padding:16px 16px 18px;border-radius:24px;background:rgba(12,6,36,.92);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(214,206,255,.18),0 30px 70px -20px rgba(0,0,0,.85),0 0 60px -22px var(--vi);animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
+.lk-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.lk-top b{font:800 16px var(--disp)}
+.lk-top button{width:30px;height:30px;border-radius:9px;color:var(--mute);font-size:15px}
+.lk-top button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lk-sub{font-size:13.5px;line-height:1.5;color:var(--soft)}
+.lk-code{display:flex;align-items:center;gap:10px;margin:12px 0}
+.lk-code span{flex:1;font:800 26px/1 var(--disp);letter-spacing:.22em;text-align:center;padding:12px 0;border-radius:14px;color:#fff;background:linear-gradient(100deg,rgba(255,46,154,.2),rgba(76,125,255,.16));box-shadow:inset 0 0 0 1px rgba(127,216,255,.35)}
+.lk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.lk-pill{font:700 12.5px var(--disp);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(214,206,255,.14)}
+.lk-mini{font:600 12.5px var(--sans);color:#9FDcFF;padding:6px 8px;border-radius:9px}
+.lk-mini:hover{background:rgba(127,216,255,.12)}
+.lk-tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;font-size:13.5px;color:var(--soft)}
+.lk-tg input{-webkit-appearance:none;appearance:none;position:relative;width:44px;height:25px;flex:none;border-radius:99px;background:rgba(255,255,255,.14);cursor:pointer;transition:background .25s}
+.lk-tg input::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.lk-tg input:checked{background:linear-gradient(100deg,var(--pk),var(--vi))}
+.lk-tg input:checked::after{transform:translateX(19px)}
+.lk-note{font-size:12px;line-height:1.5;color:var(--faint);margin-bottom:12px}
+.lk-ih{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
+.lk-ih b{font:500 11px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#9FDcFF}
+.lk-inbox{display:flex;flex-direction:column;gap:7px}
+.lk-empty{font-size:13px;color:var(--mute);line-height:1.5;padding:4px 0}
+.lk-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(214,206,255,.1)}
+.lk-item .e{font-size:18px}
+.lk-item .m{flex:1;min-width:0}
+.lk-item .m b{display:block;font-size:13.5px}
+.lk-item .m span{display:block;font-size:13.5px;color:var(--soft);overflow-wrap:anywhere;margin-top:2px}
+.lk-item i{font-style:normal;font-size:11px;color:var(--faint)}
+.linkbanner{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:120;transform:translate(-50%,-30px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:13px;max-width:min(92vw,440px);padding:14px 20px;border-radius:20px;background:rgba(14,7,42,.95);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(127,216,255,.4),0 20px 50px -14px rgba(0,0,0,.7),0 0 40px -12px var(--pk);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1)}
+.linkbanner.go{opacity:1;transform:translate(-50%,0)}
+.linkbanner .be{font-size:30px;line-height:1}
+.linkbanner b{display:block;font:800 16px var(--disp)}
+.linkbanner span{display:block;font-size:13.5px;color:var(--soft);margin-top:2px;overflow-wrap:anywhere}
+@media (max-width:560px){.linkbtn{width:48px;height:48px;left:12px;bottom:calc(84px + env(safe-area-inset-bottom))}.linkpanel{left:12px;bottom:calc(140px + env(safe-area-inset-bottom))}}
+
 </style>
 </head>
 <body>
@@ -290,6 +332,19 @@ footer{text-align:center;padding:30px 0;font:500 11px var(--disp);letter-spacing
   <button role="tab" data-tab="pKnow" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5Z"/></svg>Kiến thức</button>
   <button role="tab" data-tab="pTest" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5Z"/><path d="M15 3v4h4M9 12h6M9 16h6M9 8h2"/></svg>Kiểm tra</button>
 </div></div>
+
+<button class="linkbtn" id="linkBtn" type="button" aria-label="Kết nối điều khiển" aria-expanded="false" data-s="off">📡<span class="badge" id="linkBadge" hidden>0</span></button>
+<div class="linkpanel" id="linkPanel" hidden>
+  <div class="lk-top"><b>📡 Kết nối điều khiển</b><button id="lkClose" type="button" aria-label="Đóng">✕</button></div>
+  <p class="lk-sub">Mở <b>file điều khiển</b> rồi nhập mã này để gửi lời chào và lời nhắn tới trang:</p>
+  <div class="lk-code"><span id="lkCode">------</span><button class="lk-mini" id="lkCopy" type="button">Chép mã</button></div>
+  <div class="lk-row"><span class="lk-pill" id="lkStatus">⚪ Ngoại tuyến</span><button class="lk-mini" id="lkNew" type="button">Đổi mã</button></div>
+  <label class="lk-tg"><span>Kết nối qua Internet (dùng được khác máy)</span><input type="checkbox" id="lkOnline"></label>
+  <p class="lk-note">Khi bật, lời nhắn đi qua một máy chủ chuyển tiếp công cộng trên Internet — nhanh và dùng được ở bất kỳ đâu, nhưng không riêng tư tuyệt đối (mã ghép nối giúp tránh trùng). Tắt đi thì chỉ nối được khi hai trang cùng mở trong một trình duyệt.</p>
+  <div class="lk-ih"><b>Hộp thư</b><button class="lk-mini" id="lkClear" type="button">Xoá</button></div>
+  <div class="lk-inbox" id="lkInbox"></div>
+</div>
+<div class="linkbanner" id="linkBanner" aria-live="polite"></div>
 
 <footer>Ôn tập GDKTPL 10 · Bài 1–9 · tự học, tự kiểm tra · chạy ngay trên máy bạn.</footer>
 
@@ -569,6 +624,206 @@ var DSQ = [{"t": "Bài 1", "b": 1, "stem": "Đọc các nhận định sau về 
   /* ---- mở đúng tab theo hash ---- */
   var h = location.hash;
   setTab(h === '#kien-thuc' ? 'pKnow' : h === '#kiem-tra' ? 'pTest' : 'pHome');
+})();
+
+/* ===== Link: kết nối hai trang qua mã ghép nối =====
+   - Cùng trình duyệt (cùng origin): BroadcastChannel, tức thời, không cần mạng.
+   - Khác máy / khác trình duyệt: MQTT qua WebSocket tới broker công cộng (cần Internet).
+   Gói tin nhỏ, QoS 0. Mọi bên đăng ký cùng một "phòng" theo mã. */
+(function (global) {
+  var TE = new TextEncoder(), TD = new TextDecoder();
+  var BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  var TOPIC = 'gdk10link/';
+
+  /* ---- MQTT 3.1.1 tối giản trên WebSocket ---- */
+  function varint(n) { var o = []; do { var b = n & 127; n >>= 7; if (n) b |= 128; o.push(b); } while (n); return o; }
+  function str(s) { var b = TE.encode(s); return [b.length >> 8 & 255, b.length & 255].concat([].slice.call(b)); }
+  function frame(type, body) { return new Uint8Array([type].concat(varint(body.length), body)); }
+
+  function MQTT(url, cb) {
+    var ws, buf = new Uint8Array(0), ping, alive = false, dead = false;
+    try { ws = new WebSocket(url); } catch (e) { setTimeout(function () { cb.close(); }, 0); return { pub: function () {}, close: function () {} }; }
+    ws.binaryType = 'arraybuffer';
+    function sendRaw(u8) { if (ws.readyState === 1) try { ws.send(u8); } catch (e) {} }
+    ws.onopen = function () {
+      var cid = 'gdk' + Math.random().toString(36).slice(2, 10);
+      var vh = str('MQTT'); vh = vh.concat([4, 2, 0, 30]); // level4, clean, keepalive 30
+      sendRaw(frame(0x10, vh.concat(str(cid))));
+    };
+    ws.onmessage = function (ev) {
+      var a = new Uint8Array(ev.data), nb = new Uint8Array(buf.length + a.length);
+      nb.set(buf); nb.set(a, buf.length); buf = nb;
+      for (;;) {
+        if (buf.length < 2) break;
+        var mul = 1, val = 0, i = 1, b;
+        do { if (i >= buf.length) { i = -1; break; } b = buf[i]; val += (b & 127) * mul; mul *= 128; i++; } while (b & 128);
+        if (i < 0) break;
+        var total = i + val; if (buf.length < total) break;
+        var type = buf[0] >> 4;
+        if (type === 2) { // CONNACK
+          sendRaw(frame(0x82, [0, 1].concat(str(TOPIC + cb.code), [0]))); // SUBSCRIBE
+        } else if (type === 9) { // SUBACK -> sẵn sàng
+          alive = true; cb.open();
+          ping = setInterval(function () { sendRaw(new Uint8Array([0xC0, 0])); }, 20000);
+        } else if (type === 3) { // PUBLISH
+          var p = i, tl = (buf[p] << 8) | buf[p + 1]; p += 2 + tl;
+          var qos = (buf[0] >> 1) & 3; if (qos > 0) p += 2;
+          cb.msg(TD.decode(buf.slice(p, total)));
+        }
+        buf = buf.slice(total);
+      }
+    };
+    ws.onclose = ws.onerror = function () { if (dead) return; dead = true; clearInterval(ping); cb.close(); };
+    return {
+      pub: function (s) { sendRaw(frame(0x30, str(TOPIC + cb.code).concat([].slice.call(TE.encode(s))))); },
+      close: function () { dead = true; clearInterval(ping); try { ws.close(); } catch (e) {} }
+    };
+  }
+
+  /* ---- Link ---- */
+  function Link(opts) {
+    var self = this;
+    this.role = opts.role;                 // 'h' (trang gdktpl) | 'c' (điều khiển)
+    this.sid = Math.random().toString(36).slice(2, 10);
+    this.code = '';
+    this.online = opts.online !== false;
+    this.onMessage = opts.onMessage || function () {};
+    this.onStatus = opts.onStatus || function () {};
+    this._seen = {}; this._seenN = 0;
+    this._bc = null; this._mqtt = null; this._bi = 0;
+    this._peerAt = 0; this._status = 'off';
+    this._timer = setInterval(function () { self._tick(); }, 2000);
+  }
+  Link.prototype._emitStatus = function (s) { if (s !== this._status) { this._status = s; this.onStatus(s); } };
+  Link.prototype._tick = function () {
+    if (!this.code) { this._emitStatus('off'); return; }
+    var peer = this._peerAt && (Date.now() - this._peerAt < 11000);
+    this._emitStatus(peer ? 'connected' : 'waiting');
+    this._presence();
+  };
+  Link.prototype._presence = function () { this._raw({ k: 'hi' }); };
+  Link.prototype._raw = function (env) {
+    env.i = env.i || (this.sid + (++this._bi)); env.r = this.role; env.ts = Date.now();
+    var s = JSON.stringify(env);
+    try { if (this._bc) this._bc.postMessage(s); } catch (e) {}
+    try { if (this._mqtt) this._mqtt.pub(s); } catch (e) {}
+  };
+  Link.prototype.send = function (kind, extra) {
+    var env = extra ? JSON.parse(JSON.stringify(extra)) : {}; env.k = kind; this._raw(env); return env.i;
+  };
+  Link.prototype._recv = function (s) {
+    var env; try { env = JSON.parse(s); } catch (e) { return; }
+    if (!env || env.r === this.role) return;          // bỏ tin của chính mình
+    if (this._seen[env.i]) return; this._seen[env.i] = 1;
+    if (++this._seenN > 400) { this._seen = {}; this._seenN = 0; }
+    this._peerAt = Date.now();
+    if (env.k === 'hi') { this._tick(); return; }
+    this.onMessage(env);
+  };
+  Link.prototype.start = function (code) {
+    this.stop(true);
+    this.code = String(code || '').trim().toUpperCase();
+    if (!this.code) { this._emitStatus('off'); return; }
+    var self = this;
+    try { this._bc = new BroadcastChannel('gdk10link-' + this.code); this._bc.onmessage = function (e) { self._recv(e.data); }; } catch (e) { this._bc = null; }
+    if (this.online) this._connectMqtt(0);
+    this._peerAt = 0; this._tick();
+  };
+  Link.prototype._connectMqtt = function (idx) {
+    var self = this, url = BROKERS[idx % BROKERS.length];
+    this._mqtt = MQTT(url, {
+      code: this.code,
+      open: function () { self._presence(); self.onStatus(self._status, true); },
+      msg: function (s) { self._recv(s); },
+      close: function () { if (self._dead) return; self._mqtt = null; setTimeout(function () { if (self.code && self.online && !self._dead) self._connectMqtt(idx + 1); }, 2500); }
+    });
+  };
+  Link.prototype.setOnline = function (on) {
+    this.online = on;
+    if (!on && this._mqtt) { try { this._mqtt.close(); } catch (e) {} this._mqtt = null; }
+    if (on && this.code && !this._mqtt) this._connectMqtt(0);
+  };
+  Link.prototype.stop = function (keep) {
+    this._dead = !keep;
+    if (this._bc) { try { this._bc.close(); } catch (e) {} this._bc = null; }
+    if (this._mqtt) { try { this._mqtt.close(); } catch (e) {} this._mqtt = null; }
+    this._dead = false;
+  };
+  Link.makeCode = function () {
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+    for (var i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)];
+    return s;
+  };
+  global.Link = Link;
+})(window);
+
+/* ===== Trang GDKTPL: nhận lời chào / lời nhắn từ file điều khiển ===== */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var ls = { get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  var code = ls.get('gdkLinkCode', '') || Link.makeCode(); ls.set('gdkLinkCode', code);
+  var online = ls.get('gdkLinkOnline', '1') !== '0';
+  var inbox = []; var unread = 0;
+
+  var link = new Link({
+    role: 'h', online: online,
+    onStatus: function (s) { setStatus(s); },
+    onMessage: function (env) { onMsg(env); }
+  });
+  window.__link = link;
+  link.start(code);
+
+  function setStatus(s) {
+    var el = $('lkStatus'); if (!el) return;
+    var map = { connected: ['🟢', 'Đã kết nối'], waiting: ['🟡', 'Đang chờ kết nối'], off: ['⚪', 'Ngoại tuyến'] };
+    var m = map[s] || map.off; el.textContent = m[0] + ' ' + m[1]; el.dataset.s = s;
+    $('linkBtn').dataset.s = s;
+  }
+  function timeStr() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function onMsg(env) {
+    var name = (env.n || '').slice(0, 40), text = (env.t || '').slice(0, 400);
+    if (env.k === 'hello') { banner('👋', 'Xin chào' + (name ? ', ' + esc(name) : '') + '!', name ? 'Bạn ' + esc(name) + ' vừa kết nối tới trang.' : 'Vừa có người kết nối tới trang.'); inbox.unshift({ e: '👋', h: 'Lời chào' + (name ? ' từ ' + name : ''), t: '', time: timeStr() }); }
+    else if (env.k === 'msg') { banner('💬', name ? esc(name) : 'Lời nhắn mới', esc(text)); inbox.unshift({ e: '💬', h: name || 'Ẩn danh', t: text, time: timeStr() }); }
+    else return;
+    if (inbox.length > 30) inbox.pop();
+    renderInbox();
+    if ($('linkPanel').hidden) { unread++; var bd = $('linkBadge'); bd.textContent = unread; bd.hidden = false; }
+  }
+  var bannerT = 0;
+  function banner(e, h, sub) {
+    var el = $('linkBanner'); if (!el) return;
+    el.innerHTML = '<span class="be">' + e + '</span><div><b>' + h + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>';
+    el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+    clearTimeout(bannerT); bannerT = setTimeout(function () { el.classList.remove('go'); }, 5200);
+  }
+  function renderInbox() {
+    var box = $('lkInbox');
+    if (!inbox.length) { box.innerHTML = '<p class="lk-empty">Chưa có lời nhắn nào. Mở file điều khiển, nhập mã trên và gửi thử.</p>'; return; }
+    box.innerHTML = inbox.map(function (m) { return '<div class="lk-item"><span class="e">' + m.e + '</span><div class="m"><b>' + esc(m.h) + '</b>' + (m.t ? '<span>' + esc(m.t) + '</span>' : '') + '</div><i>' + m.time + '</i></div>'; }).join('');
+  }
+
+  /* ---- panel ---- */
+  function openPanel(on) {
+    $('linkPanel').hidden = !on; $('linkBtn').setAttribute('aria-expanded', String(on));
+    if (on) { unread = 0; $('linkBadge').hidden = true; $('lkCode').textContent = code; renderInbox(); }
+  }
+  $('linkBtn').onclick = function (e) { e.stopPropagation(); openPanel($('linkPanel').hidden); };
+  document.addEventListener('click', function (e) { if (!$('linkPanel').hidden && !e.target.closest('#linkPanel,#linkBtn')) openPanel(false); });
+  $('lkClose').onclick = function () { openPanel(false); };
+  $('lkCopy').onclick = function () {
+    try { navigator.clipboard.writeText(code); } catch (e) {}
+    $('lkCopy').textContent = '✓ Đã chép'; setTimeout(function () { $('lkCopy').textContent = 'Chép mã'; }, 1500);
+  };
+  $('lkNew').onclick = function () {
+    code = Link.makeCode(); ls.set('gdkLinkCode', code); $('lkCode').textContent = code;
+    inbox = []; renderInbox(); link.start(code);
+  };
+  $('lkOnline').checked = online;
+  $('lkOnline').onchange = function () { online = $('lkOnline').checked; ls.set('gdkLinkOnline', online ? '1' : '0'); link.setOnline(online); };
+  $('lkClear').onclick = function () { inbox = []; renderInbox(); };
+  setStatus('off');
 })();
 </script>
 </body>
