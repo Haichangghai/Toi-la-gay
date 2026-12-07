@@ -45,6 +45,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .in{width:100%;height:52px;padding:0 16px;border-radius:15px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:500 16px var(--sans);transition:box-shadow .2s}
 .in:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--pk),0 0 22px -6px var(--pk)}
 #cCode{font:800 22px var(--disp);letter-spacing:.22em;text-transform:uppercase;text-align:center}
+.statusrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.shint{font-size:13px;color:var(--soft);flex:1;min-width:140px}
+.adv{margin-bottom:16px}
+.adv summary{list-style:none;cursor:pointer;font:600 13px var(--sans);color:#9FDcFF;padding:6px 0;user-select:none}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary:hover{color:#fff}
 .coderow{display:flex;align-items:center;gap:10px}
 .cpill{flex:none;font:700 12.5px var(--disp);padding:9px 13px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
 .cpill[data-s=connected]{color:#042017;background:var(--mi)}
@@ -95,13 +101,15 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
 <main class="page">
   <div class="hero">
     <h1>📡 Gửi lời nhắn tới trang GDKTPL</h1>
-    <p>Mở trang ôn thi GDKTPL, bấm nút <b>📡 ở góc dưới bên trái</b> để lấy mã, nhập mã vào đây rồi gửi lời chào và lời nhắn.</p>
+    <p>File này đã <b>tự nối sẵn</b> với trang ôn thi GDKTPL — chỉ cần nhập tên rồi gửi lời chào, lời nhắn. (Dùng khác máy thì cả hai bật “Kết nối qua Internet”.)</p>
   </div>
 
   <div class="card">
-    <div class="fld"><span>Mã kết nối (lấy ở trang GDKTPL)</span>
-      <div class="coderow"><input class="in" id="cCode" maxlength="6" placeholder="VD: K7M2PQ" autocomplete="off" inputmode="latin"><span class="cpill" id="cStatus" data-s="off">⚪ Chưa nối</span></div>
-    </div>
+    <div class="statusrow"><span class="cpill" id="cStatus" data-s="off">⚪ Đang nối…</span><span class="shint">Tự nối sẵn với trang GDKTPL — không cần nhập mã.</span></div>
+    <details class="adv"><summary>⚙ Kết nối nâng cao (dùng mã riêng)</summary>
+      <div class="fld" style="margin:12px 0 0"><span>Mã riêng (để nối với một trang cụ thể)</span>
+        <input class="in" id="cCode" maxlength="6" placeholder="Để trống = tự động" autocomplete="off" inputmode="latin"></div>
+    </details>
     <div class="fld"><span>Tên của bạn</span><input class="in" id="cName" maxlength="40" placeholder="Nhập tên để chào" autocomplete="off"></div>
     <button class="btn pri" id="cHello" disabled>👋 Gửi lời chào</button>
     <div class="hr"></div>
@@ -333,6 +341,7 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
     if (this._mqtt) { try { this._mqtt.close(); } catch (e) {} this._mqtt = null; }
     this._dead = false;
   };
+  Link.AUTO = 'AUTOT3XW9R356K';
   Link.makeCode = function () {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     for (var i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)];
@@ -369,7 +378,7 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
   function connect() {
     var code = $('cCode').value.trim().toUpperCase();
     $('cCode').value = code; ls.set('ctrlCode', code);
-    if (code.length >= 4) link.start(code); else { link.stop(); setStatus('off'); }
+    link.start(code || Link.AUTO);   // trống = phòng tự động (tự nối với trang GDKTPL)
   }
   var cT = 0;
   $('cCode').addEventListener('input', function () { clearTimeout(cT); cT = setTimeout(connect, 350); });
@@ -402,7 +411,7 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
   $('cChips').querySelectorAll('button').forEach(function (b) { b.onclick = function () { $('cMsg').value = PRE[+b.dataset.i]; refresh(); $('cMsg').focus(); }; });
   $('cClear').onclick = function () { sent = []; renderLog(); };
 
-  if ($('cCode').value.trim()) connect();
+  connect();
   renderLog(); refresh();
 })();
 </script>

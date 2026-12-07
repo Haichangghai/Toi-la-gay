@@ -336,7 +336,7 @@ footer{text-align:center;padding:30px 0;font:500 11px var(--disp);letter-spacing
 <button class="linkbtn" id="linkBtn" type="button" aria-label="Kết nối điều khiển" aria-expanded="false" data-s="off">📡<span class="badge" id="linkBadge" hidden>0</span></button>
 <div class="linkpanel" id="linkPanel" hidden>
   <div class="lk-top"><b>📡 Kết nối điều khiển</b><button id="lkClose" type="button" aria-label="Đóng">✕</button></div>
-  <p class="lk-sub">Mở <b>file điều khiển</b> rồi nhập mã này để gửi lời chào và lời nhắn tới trang:</p>
+  <p class="lk-sub"><b>File điều khiển đã tự nối sẵn với trang này</b> — không cần nhập mã. Chỉ cần cả hai bật “Kết nối qua Internet” khi dùng khác máy. (Mã phòng bên dưới chỉ dùng khi bạn muốn nối với một trang khác.)</p>
   <div class="lk-code"><span id="lkCode">------</span><button class="lk-mini" id="lkCopy" type="button">Chép mã</button></div>
   <div class="lk-row"><span class="lk-pill" id="lkStatus">⚪ Ngoại tuyến</span><button class="lk-mini" id="lkNew" type="button">Đổi mã</button></div>
   <label class="lk-tg"><span>Kết nối qua Internet (dùng được khác máy)</span><input type="checkbox" id="lkOnline"></label>
@@ -749,6 +749,7 @@ var DSQ = [{"t": "Bài 1", "b": 1, "stem": "Đọc các nhận định sau về 
     if (this._mqtt) { try { this._mqtt.close(); } catch (e) {} this._mqtt = null; }
     this._dead = false;
   };
+  Link.AUTO = 'AUTOT3XW9R356K';
   Link.makeCode = function () {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     for (var i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)];
@@ -763,7 +764,7 @@ var DSQ = [{"t": "Bài 1", "b": 1, "stem": "Đọc các nhận định sau về 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ls = { get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-  var code = ls.get('gdkLinkCode', '') || Link.makeCode(); ls.set('gdkLinkCode', code);
+  var code = ls.get('gdkLinkCode', '') || Link.AUTO; // mặc định: phòng tự động, không cần nhập mã
   var online = ls.get('gdkLinkOnline', '1') !== '0';
   var inbox = []; var unread = 0;
 
