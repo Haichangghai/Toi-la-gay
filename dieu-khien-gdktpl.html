@@ -45,13 +45,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .in{width:100%;height:52px;padding:0 16px;border-radius:15px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:500 16px var(--sans);transition:box-shadow .2s}
 .in:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--pk),0 0 22px -6px var(--pk)}
 #cCode{font:800 22px var(--disp);letter-spacing:.22em;text-transform:uppercase;text-align:center}
-.statusrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.shint{font-size:13px;color:var(--soft);flex:1;min-width:140px}
-.adv{margin-bottom:16px}
-.adv summary{list-style:none;cursor:pointer;font:600 13px var(--sans);color:#9FDcFF;padding:6px 0;user-select:none}
-.adv summary::-webkit-details-marker{display:none}
-.adv summary:hover{color:#fff}
-.coderow{display:flex;align-items:center;gap:10px}
+.statusrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.shint{font-size:13px;color:var(--soft);flex:1;min-width:150px;line-height:1.4}
+.devs{display:flex;flex-direction:column;gap:8px}
+.dempty{font-size:13px;color:var(--mute);line-height:1.5;padding:4px 2px}
+.dev{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,box-shadow .2s,transform .15s}
+.dev:hover{background:rgba(255,95,184,.12);transform:translateX(2px)}
+.dev.sel{background:linear-gradient(100deg,rgba(46,230,166,.16),rgba(76,125,255,.12));box-shadow:inset 0 0 0 1.5px var(--ok)}
+.dev .dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--mi);box-shadow:0 0 8px var(--mi);animation:dpulse 1.6s infinite}
+@keyframes dpulse{50%{opacity:.35}}
+.dev .m{flex:1;min-width:0}
+.dev .m b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .m small{display:block;font-size:12px;color:var(--mute)}
+.dev .pk{flex:none;font:700 12.5px var(--disp);color:#9FDcFF}
+.dev.sel .pk{color:var(--mi)}
 .cpill{flex:none;font:700 12.5px var(--disp);padding:9px 13px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
 .cpill[data-s=connected]{color:#042017;background:var(--mi)}
 .cpill[data-s=waiting]{color:#2a1500;background:var(--am)}
@@ -101,15 +108,12 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
 <main class="page">
   <div class="hero">
     <h1>📡 Gửi lời nhắn tới trang GDKTPL</h1>
-    <p>File này đã <b>tự nối sẵn</b> với trang ôn thi GDKTPL — chỉ cần nhập tên rồi gửi lời chào, lời nhắn. (Dùng khác máy thì cả hai bật “Kết nối qua Internet”.)</p>
+    <p>File này <b>tự dò các trang ôn thi GDKTPL đang mở</b>. Chạm vào trang muốn nối, nhập tên rồi gửi lời chào, lời nhắn. (Dùng khác máy thì cả hai bật “Kết nối qua Internet”.)</p>
   </div>
 
   <div class="card">
-    <div class="statusrow"><span class="cpill" id="cStatus" data-s="off">⚪ Đang nối…</span><span class="shint">Tự nối sẵn với trang GDKTPL — không cần nhập mã.</span></div>
-    <details class="adv"><summary>⚙ Kết nối nâng cao (dùng mã riêng)</summary>
-      <div class="fld" style="margin:12px 0 0"><span>Mã riêng (để nối với một trang cụ thể)</span>
-        <input class="in" id="cCode" maxlength="6" placeholder="Để trống = tự động" autocomplete="off" inputmode="latin"></div>
-    </details>
+    <div class="statusrow"><span class="cpill" id="cStatus" data-s="off">⚪ Đang tìm trang…</span><span class="shint" id="cHint">Các trang GDKTPL đang mở sẽ hiện ở dưới — chạm để kết nối.</span></div>
+    <div class="fld"><span>Trang GDKTPL đang mở</span><div class="devs" id="cDevs"></div></div>
     <div class="fld"><span>Tên của bạn</span><input class="in" id="cName" maxlength="40" placeholder="Nhập tên để chào" autocomplete="off"></div>
     <button class="btn pri" id="cHello" disabled>👋 Gửi lời chào</button>
     <div class="hr"></div>
@@ -341,7 +345,7 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
     if (this._mqtt) { try { this._mqtt.close(); } catch (e) {} this._mqtt = null; }
     this._dead = false;
   };
-  Link.AUTO = 'AUTOT3XW9R356K';
+  Link.AUTO = 'AUTOSLTYPWSCKW';
   Link.makeCode = function () {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     for (var i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)];
@@ -350,60 +354,79 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
   global.Link = Link;
 })(window);
 
-/* ===== File điều khiển: gửi lời chào / lời nhắn tới trang GDKTPL ===== */
+/* ===== File điều khiển: dò các trang GDKTPL đang mở, chạm để kết nối, gửi lời chào/nhắn ===== */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ls = { get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var hhmm = function (t) { var d = new Date(t); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
 
-  var sent = [], status = 'off';
-  var link = new Link({ role: 'c', online: ls.get('ctrlOnline', '1') !== '0', onStatus: setStatus, onMessage: function () {} });
-  window.__link = link;
+  var sent = [], devs = {}, selected = ls.get('ctrlSel', '') || '', status = 'off';
+  var link = new Link({ role: 'c', online: ls.get('ctrlOnline', '1') !== '0', onMessage: onBeacon });
+  window.__link = link; link.start(Link.AUTO);
 
   $('cName').value = ls.get('ctrlName', '');
-  $('cCode').value = ls.get('ctrlCode', '');
   $('cOnline').checked = ls.get('ctrlOnline', '1') !== '0';
+
+  function who() { link.send('who', {}); }
+  who(); setInterval(who, 3000);
+  function onBeacon(env) {
+    if (env.k !== 'beacon' || !env.id) return;
+    devs[env.id] = { label: env.label || 'Trang GDKTPL', op: env.op || 0, t: Date.now() };
+    renderDevs();
+  }
+  setInterval(function () {
+    var now = Date.now(), ch = false;
+    for (var k in devs) if (now - devs[k].t > 12000) { delete devs[k]; if (k === selected) {} ch = true; }
+    if (ch) renderDevs(); else updateStatus();
+  }, 2000);
 
   function setStatus(s) {
     status = s;
-    var map = { connected: ['🟢', 'Đã kết nối'], waiting: ['🟡', 'Đang chờ trang'], off: ['⚪', 'Chưa nối'] };
+    var map = { connected: ['🟢', 'Đã kết nối'], waiting: ['🟡', 'Trang vừa đóng…'], off: ['⚪', 'Đang tìm trang…'] };
     var m = map[s] || map.off; var el = $('cStatus'); el.textContent = m[0] + ' ' + m[1]; el.dataset.s = s;
     refresh();
   }
+  function alive(k) { return devs[k] && (Date.now() - devs[k].t < 12000); }
+  function updateStatus() { setStatus(selected && alive(selected) ? 'connected' : (selected ? 'waiting' : 'off')); }
   function refresh() {
-    var ok = status !== 'off';
+    var ok = status === 'connected';
+    $('cHint').textContent = ok ? 'Đã nối với trang đang mở. Nhập tên rồi gửi lời chào, lời nhắn.' : 'Các trang GDKTPL đang mở sẽ hiện ở dưới — chạm để kết nối.';
     $('cHello').disabled = !ok || !$('cName').value.trim();
     $('cSend').disabled = !ok || !$('cMsg').value.trim();
   }
-  function connect() {
-    var code = $('cCode').value.trim().toUpperCase();
-    $('cCode').value = code; ls.set('ctrlCode', code);
-    link.start(code || Link.AUTO);   // trống = phòng tự động (tự nối với trang GDKTPL)
+  function renderDevs() {
+    var ids = Object.keys(devs).sort(function (a, b) { return (devs[b].op || 0) - (devs[a].op || 0); });
+    if (!selected && ids.length === 1) { selected = ids[0]; ls.set('ctrlSel', selected); }
+    var box = $('cDevs');
+    if (!ids.length) { box.innerHTML = '<p class="dempty">Chưa thấy trang GDKTPL nào đang mở. Hãy mở trang GDKTPL lên (và bật “Kết nối qua Internet” ở cả hai nếu dùng khác máy).</p>'; updateStatus(); return; }
+    box.innerHTML = ids.map(function (k) {
+      var d = devs[k], sel = k === selected;
+      return '<button type="button" class="dev' + (sel ? ' sel' : '') + '" data-id="' + k + '"><span class="dot"></span><div class="m"><b>' + esc(d.label) + '</b><small>#' + k.slice(-4) + (d.op ? ' · mở lúc ' + hhmm(d.op) : '') + '</small></div><span class="pk">' + (sel ? '✓ Đang nối' : 'Kết nối') + '</span></button>';
+    }).join('');
+    box.querySelectorAll('.dev').forEach(function (b) { b.onclick = function () { selected = b.dataset.id; ls.set('ctrlSel', selected); renderDevs(); }; });
+    updateStatus();
   }
-  var cT = 0;
-  $('cCode').addEventListener('input', function () { clearTimeout(cT); cT = setTimeout(connect, 350); });
+
   $('cName').addEventListener('input', function () { ls.set('ctrlName', $('cName').value); refresh(); });
   $('cMsg').addEventListener('input', refresh);
   $('cOnline').onchange = function () { ls.set('ctrlOnline', $('cOnline').checked ? '1' : '0'); link.setOnline($('cOnline').checked); };
 
   function toast(t) { var el = $('cToast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2200); }
-  function timeStr() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function logAdd(e, h, t) {
-    sent.unshift({ e: e, h: h, t: t, time: timeStr() }); if (sent.length > 40) sent.pop(); renderLog();
-  }
+  function logAdd(e, h, t) { sent.unshift({ e: e, h: h, t: t, time: hhmm(Date.now()) }); if (sent.length > 40) sent.pop(); renderLog(); }
   function renderLog() {
     var box = $('cLog');
-    if (!sent.length) { box.innerHTML = '<p class="empty">Chưa gửi gì. Nhập mã, chờ “Đã kết nối” rồi gửi thử.</p>'; return; }
+    if (!sent.length) { box.innerHTML = '<p class="empty">Chưa gửi gì. Chọn một trang ở trên rồi gửi thử.</p>'; return; }
     box.innerHTML = sent.map(function (m) { return '<div class="logit"><span class="e">' + m.e + '</span><div class="m"><b>' + esc(m.h) + '</b>' + (m.t ? '<span>' + esc(m.t) + '</span>' : '') + '</div><i>' + m.time + '</i></div>'; }).join('');
   }
   $('cHello').onclick = function () {
-    var name = $('cName').value.trim(); if (!name || status === 'off') return;
-    link.send('hello', { n: name });
+    var name = $('cName').value.trim(); if (!name || status !== 'connected') return;
+    link.send('hello', { to: selected, n: name });
     logAdd('👋', 'Đã gửi lời chào', 'Xin chào, ' + name + '!'); toast('Đã gửi lời chào 👋');
   };
   $('cSend').onclick = function () {
-    var t = $('cMsg').value.trim(); if (!t || status === 'off') return;
-    link.send('msg', { n: $('cName').value.trim(), t: t });
+    var t = $('cMsg').value.trim(); if (!t || status !== 'connected') return;
+    link.send('msg', { to: selected, n: $('cName').value.trim(), t: t });
     logAdd('💬', $('cName').value.trim() || 'Bạn', t); toast('Đã gửi lời nhắn ✦'); $('cMsg').value = ''; refresh();
   };
   var PRE = ['Cố lên nhé! 💪', 'Sắp thi rồi, ôn bài đi 📚', 'Nghỉ tay chút đi ☕', 'Giỏi lắm! 🌟', 'Nhớ làm phần đúng/sai nha ✔️'];
@@ -411,8 +434,7 @@ footer{text-align:center;padding:28px 0 40px;font:500 11px var(--disp);letter-sp
   $('cChips').querySelectorAll('button').forEach(function (b) { b.onclick = function () { $('cMsg').value = PRE[+b.dataset.i]; refresh(); $('cMsg').focus(); }; });
   $('cClear').onclick = function () { sent = []; renderLog(); };
 
-  connect();
-  renderLog(); refresh();
+  renderDevs(); renderLog(); refresh();
 })();
 </script>
 </body>

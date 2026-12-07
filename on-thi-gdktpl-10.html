@@ -272,6 +272,13 @@ footer{text-align:center;padding:30px 0;font:500 11px var(--disp);letter-spacing
 .linkbanner span{display:block;font-size:13.5px;color:var(--soft);margin-top:2px;overflow-wrap:anywhere}
 @media (max-width:560px){.linkbtn{width:48px;height:48px;left:12px;bottom:calc(84px + env(safe-area-inset-bottom))}.linkpanel{left:12px;bottom:calc(140px + env(safe-area-inset-bottom))}}
 
+
+body.flash::after{content:"";position:fixed;inset:0;z-index:115;pointer-events:none;animation:edgeflash 1s ease-out}
+@keyframes edgeflash{0%{box-shadow:inset 0 0 80px 0 rgba(127,216,255,0)}18%{box-shadow:inset 0 0 120px 6px rgba(255,46,154,.4)}100%{box-shadow:inset 0 0 120px 0 rgba(127,216,255,0)}}
+.linkbanner.go{animation:bnrPulse 1.3s .35s ease-in-out 2}
+@keyframes bnrPulse{0%,100%{box-shadow:inset 0 0 0 1px rgba(127,216,255,.4),0 20px 50px -14px rgba(0,0,0,.7),0 0 40px -12px var(--pk)}50%{box-shadow:inset 0 0 0 1.6px rgba(255,139,208,.95),0 20px 50px -14px rgba(0,0,0,.7),0 0 64px -4px var(--pk)}}
+.linkbanner .bm{min-width:0}
+@media (prefers-reduced-motion:reduce){body.flash::after,.linkbanner.go{animation:none}}
 </style>
 </head>
 <body>
@@ -333,17 +340,6 @@ footer{text-align:center;padding:30px 0;font:500 11px var(--disp);letter-spacing
   <button role="tab" data-tab="pTest" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5Z"/><path d="M15 3v4h4M9 12h6M9 16h6M9 8h2"/></svg>Kiểm tra</button>
 </div></div>
 
-<button class="linkbtn" id="linkBtn" type="button" aria-label="Kết nối điều khiển" aria-expanded="false" data-s="off">📡<span class="badge" id="linkBadge" hidden>0</span></button>
-<div class="linkpanel" id="linkPanel" hidden>
-  <div class="lk-top"><b>📡 Kết nối điều khiển</b><button id="lkClose" type="button" aria-label="Đóng">✕</button></div>
-  <p class="lk-sub"><b>File điều khiển đã tự nối sẵn với trang này</b> — không cần nhập mã. Chỉ cần cả hai bật “Kết nối qua Internet” khi dùng khác máy. (Mã phòng bên dưới chỉ dùng khi bạn muốn nối với một trang khác.)</p>
-  <div class="lk-code"><span id="lkCode">------</span><button class="lk-mini" id="lkCopy" type="button">Chép mã</button></div>
-  <div class="lk-row"><span class="lk-pill" id="lkStatus">⚪ Ngoại tuyến</span><button class="lk-mini" id="lkNew" type="button">Đổi mã</button></div>
-  <label class="lk-tg"><span>Kết nối qua Internet (dùng được khác máy)</span><input type="checkbox" id="lkOnline"></label>
-  <p class="lk-note">Khi bật, lời nhắn đi qua một máy chủ chuyển tiếp công cộng trên Internet — nhanh và dùng được ở bất kỳ đâu, nhưng không riêng tư tuyệt đối (mã ghép nối giúp tránh trùng). Tắt đi thì chỉ nối được khi hai trang cùng mở trong một trình duyệt.</p>
-  <div class="lk-ih"><b>Hộp thư</b><button class="lk-mini" id="lkClear" type="button">Xoá</button></div>
-  <div class="lk-inbox" id="lkInbox"></div>
-</div>
 <div class="linkbanner" id="linkBanner" aria-live="polite"></div>
 
 <footer>Ôn tập GDKTPL 10 · Bài 1–9 · tự học, tự kiểm tra · chạy ngay trên máy bạn.</footer>
@@ -749,7 +745,7 @@ var DSQ = [{"t": "Bài 1", "b": 1, "stem": "Đọc các nhận định sau về 
     if (this._mqtt) { try { this._mqtt.close(); } catch (e) {} this._mqtt = null; }
     this._dead = false;
   };
-  Link.AUTO = 'AUTOT3XW9R356K';
+  Link.AUTO = 'AUTOSLTYPWSCKW';
   Link.makeCode = function () {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     for (var i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)];
@@ -758,73 +754,52 @@ var DSQ = [{"t": "Bài 1", "b": 1, "stem": "Đọc các nhận định sau về 
   global.Link = Link;
 })(window);
 
-/* ===== Trang GDKTPL: nhận lời chào / lời nhắn từ file điều khiển ===== */
+/* ===== Trang GDKTPL: ẩn hoàn toàn phần kết nối.
+   Chỉ phát "beacon" để file điều khiển thấy; khi nhận lời chào/nhắn thì
+   hiện banner ở trên cùng kèm hiệu ứng. ===== */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ls = { get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-  var code = ls.get('gdkLinkCode', '') || Link.AUTO; // mặc định: phòng tự động, không cần nhập mã
-  var online = ls.get('gdkLinkOnline', '1') !== '0';
-  var inbox = []; var unread = 0;
+  var id = ls.get('gdkInstId', '');
+  if (!id) { id = Math.random().toString(36).slice(2, 8).toUpperCase(); ls.set('gdkInstId', id); }
+  var coarse = matchMedia('(pointer: coarse)').matches;
+  var label = coarse ? 'Trang GDKTPL · điện thoại' : 'Trang GDKTPL · máy tính';
+  var openedAt = Date.now();
 
-  var link = new Link({
-    role: 'h', online: online,
-    onStatus: function (s) { setStatus(s); },
-    onMessage: function (env) { onMsg(env); }
-  });
-  window.__link = link;
-  link.start(code);
+  var link = new Link({ role: 'h', online: true, onMessage: onMsg });
+  window.__link = link; link.start(Link.AUTO);
+  function beacon() { link.send('beacon', { id: id, label: label, op: openedAt }); }
+  beacon(); setInterval(beacon, 4000);
 
-  function setStatus(s) {
-    var el = $('lkStatus'); if (!el) return;
-    var map = { connected: ['🟢', 'Đã kết nối'], waiting: ['🟡', 'Đang chờ kết nối'], off: ['⚪', 'Ngoại tuyến'] };
-    var m = map[s] || map.off; el.textContent = m[0] + ' ' + m[1]; el.dataset.s = s;
-    $('linkBtn').dataset.s = s;
+  var ac = null;
+  function ting() {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      ac = ac || new A(); if (ac.state === 'suspended') ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+      o.type = 'sine'; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(1320, t + 0.11);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.55);
+    } catch (e) {}
   }
-  function timeStr() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function onMsg(env) {
-    var name = (env.n || '').slice(0, 40), text = (env.t || '').slice(0, 400);
-    if (env.k === 'hello') { banner('👋', 'Xin chào' + (name ? ', ' + esc(name) : '') + '!', name ? 'Bạn ' + esc(name) + ' vừa kết nối tới trang.' : 'Vừa có người kết nối tới trang.'); inbox.unshift({ e: '👋', h: 'Lời chào' + (name ? ' từ ' + name : ''), t: '', time: timeStr() }); }
-    else if (env.k === 'msg') { banner('💬', name ? esc(name) : 'Lời nhắn mới', esc(text)); inbox.unshift({ e: '💬', h: name || 'Ẩn danh', t: text, time: timeStr() }); }
-    else return;
-    if (inbox.length > 30) inbox.pop();
-    renderInbox();
-    if ($('linkPanel').hidden) { unread++; var bd = $('linkBadge'); bd.textContent = unread; bd.hidden = false; }
-  }
-  var bannerT = 0;
+  var bt = 0;
   function banner(e, h, sub) {
     var el = $('linkBanner'); if (!el) return;
-    el.innerHTML = '<span class="be">' + e + '</span><div><b>' + h + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>';
+    el.innerHTML = '<span class="be">' + e + '</span><div class="bm"><b>' + h + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>';
     el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
-    clearTimeout(bannerT); bannerT = setTimeout(function () { el.classList.remove('go'); }, 5200);
+    try { document.body.classList.remove('flash'); void document.body.offsetWidth; document.body.classList.add('flash'); } catch (e2) {}
+    ting();
+    clearTimeout(bt); bt = setTimeout(function () { el.classList.remove('go'); }, 5600);
   }
-  function renderInbox() {
-    var box = $('lkInbox');
-    if (!inbox.length) { box.innerHTML = '<p class="lk-empty">Chưa có lời nhắn nào. Mở file điều khiển, nhập mã trên và gửi thử.</p>'; return; }
-    box.innerHTML = inbox.map(function (m) { return '<div class="lk-item"><span class="e">' + m.e + '</span><div class="m"><b>' + esc(m.h) + '</b>' + (m.t ? '<span>' + esc(m.t) + '</span>' : '') + '</div><i>' + m.time + '</i></div>'; }).join('');
+  function onMsg(env) {
+    if (env.k === 'who') { beacon(); return; }
+    if (env.to && env.to !== id) return;        // lời nhắn gửi cho trang khác
+    var name = (env.n || '').slice(0, 40), text = (env.t || '').slice(0, 400);
+    if (env.k === 'hello') banner('👋', 'Xin chào' + (name ? ', ' + esc(name) : '') + '!', name ? 'Bạn ' + esc(name) + ' vừa gửi lời chào.' : 'Có người vừa kết nối.');
+    else if (env.k === 'msg') banner('💬', name ? esc(name) : 'Lời nhắn mới', esc(text));
   }
-
-  /* ---- panel ---- */
-  function openPanel(on) {
-    $('linkPanel').hidden = !on; $('linkBtn').setAttribute('aria-expanded', String(on));
-    if (on) { unread = 0; $('linkBadge').hidden = true; $('lkCode').textContent = code; renderInbox(); }
-  }
-  $('linkBtn').onclick = function (e) { e.stopPropagation(); openPanel($('linkPanel').hidden); };
-  document.addEventListener('click', function (e) { if (!$('linkPanel').hidden && !e.target.closest('#linkPanel,#linkBtn')) openPanel(false); });
-  $('lkClose').onclick = function () { openPanel(false); };
-  $('lkCopy').onclick = function () {
-    try { navigator.clipboard.writeText(code); } catch (e) {}
-    $('lkCopy').textContent = '✓ Đã chép'; setTimeout(function () { $('lkCopy').textContent = 'Chép mã'; }, 1500);
-  };
-  $('lkNew').onclick = function () {
-    code = Link.makeCode(); ls.set('gdkLinkCode', code); $('lkCode').textContent = code;
-    inbox = []; renderInbox(); link.start(code);
-  };
-  $('lkOnline').checked = online;
-  $('lkOnline').onchange = function () { online = $('lkOnline').checked; ls.set('gdkLinkOnline', online ? '1' : '0'); link.setOnline(online); };
-  $('lkClear').onclick = function () { inbox = []; renderInbox(); };
-  setStatus('off');
 })();
 </script>
 </body>
